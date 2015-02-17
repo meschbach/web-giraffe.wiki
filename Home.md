@@ -3,9 +3,11 @@ Web Giraffe provides the facilities needed to build a concurrent WebWorker data 
 # Basic Usage
 
 ## Client
-Client code needs to include the file `${web-giraffe}/lib/web-giraffe.js`.  The files `${web-giraffe}/lib/web-giraffe-supervisor.js` and `${web-giraffe}/lib/web-giraffe-worker.js` needs to be located relative to the script `web-giraffe.js` script.  TOOD: This should probably be configurable; if you have a use case open an issue.
 ```javascript
-    var client = web_giraffe();
+    var client = web_giraffe({
+        worker: '/lib/web-giraffe-worker.js',
+        supervisor: '/lib/web-giraffe-supervisor.js'
+    });
     var promisedResult = client.feed([0,1,2,3,4,5]);
     promisedResult.then( function( result ){
         document.findElementById('test').innerHTML = JSON.stringify( result )
